@@ -2,12 +2,13 @@
 /**
  * Order Status for WooCommerce - Admin Class
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'WFWP_WC_Order_Status_Admin' ) ) :
 
@@ -18,6 +19,8 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
+	 * @todo    [now] [!] (dev) do not allow to insert statuses that already exist (in `wc_get_order_statuses()`)
 	 * @todo    [feature] editable slug - if slug is changed, change all orders to new status (or make it editable at least in draft)
 	 * @todo    [feature] custom columns in "Statuses" list (icon, options etc.)
 	 * @todo    [feature] icon picker (JS?)
@@ -26,14 +29,14 @@ class WFWP_WC_Order_Status_Admin {
 	 * @todo    [feature] customizable default value for each "option"
 	 */
 	function __construct() {
-		add_action( 'admin_menu',                     array( $this, 'add_menu_link' ),            PHP_INT_MAX );
-		add_action( 'admin_head',                     array( $this, 'hide_default_options' ) );
-		add_action( 'add_meta_boxes',                 array( $this, 'add_meta_box' ) );
-		add_action( 'save_post_wfwp_wc_order_status', array( $this, 'save_meta_box' ),            PHP_INT_MAX, 2 );
-		add_filter( 'wp_insert_post_data',            array( $this, 'on_insert_post_data' ),      PHP_INT_MAX, 2 );
-		add_filter( 'admin_init',                     array( $this, 'delete_status' ),            PHP_INT_MAX );
-		add_filter( 'admin_notices',                  array( $this, 'delete_status_notices' ),    PHP_INT_MAX );
-		add_action( 'admin_enqueue_scripts',          array( $this, 'enqueue_scripts' ) );
+		add_action( 'admin_menu', array( $this, 'add_menu_link' ), PHP_INT_MAX );
+		add_action( 'admin_head', array( $this, 'hide_default_options' ) );
+		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
+		add_action( 'save_post_wfwp_wc_order_status', array( $this, 'save_meta_box' ), PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_post_data', array( $this, 'on_insert_post_data' ), PHP_INT_MAX, 2 );
+		add_filter( 'admin_init', array( $this, 'delete_status' ), PHP_INT_MAX );
+		add_filter( 'admin_notices', array( $this, 'delete_status_notices' ), PHP_INT_MAX );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
@@ -41,6 +44,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [dev] recheck options descriptions
 	 */
 	function get_options() {
@@ -53,17 +57,26 @@ class WFWP_WC_Order_Status_Admin {
 	/**
 	 * enqueue_scripts.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
 	 */
 	function enqueue_scripts() {
 		global $pagenow, $typenow;
 		if ( ( 'post-new.php' === $pagenow || 'post.php' === $pagenow ) && 'wfwp_wc_order_status' === $typenow ) {
-			wp_enqueue_script( 'wfwp-wcos-admin',
-				wfwp_wc_order_status()->plugin_url() . '/includes/admin/js/wfwp-wcos-admin.js', array( 'jquery' ), wfwp_wc_order_status()->version, true );
-			wp_localize_script( 'wfwp-wcos-admin', 'wfwp_wcos_admin_object', array(
-				'start_with_number_error_message' => __( 'Order status title cannot start with number.', 'order-status-for-woocommerce' ),
-			) );
+			wp_enqueue_script(
+				'wfwp-wcos-admin',
+				wfwp_wc_order_status()->plugin_url() . '/includes/js/wfwp-wcos-admin' . ( defined( 'WP_DEBUG' ) && true === WP_DEBUG ? '' : '.min' ) . '.js',
+				array( 'jquery' ),
+				wfwp_wc_order_status()->version,
+				true
+			);
+			wp_localize_script(
+				'wfwp-wcos-admin',
+				'wfwp_wcos_admin_object',
+				array(
+					'start_with_number_error_message' => __( 'Order status title cannot start with number.', 'order-status-for-woocommerce' ),
+				)
+			);
 		}
 	}
 
@@ -72,6 +85,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [dev] retrieve fallback status title (instead of slug)
 	 */
 	function delete_status_notices() {
@@ -93,6 +107,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [feature] add option to temporary remove emails (and possibly other triggers) on fallback status
 	 * @todo    [feature] customizable "fallback status"
 	 */
@@ -130,6 +145,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [fix] is there any issues with same title slugs?
 	 * @todo    [dev] re-check: publish at once (remove other post statuses)
 	 * @todo    [dev] (maybe) delete draft on invalid title (i.e. starts with number)
@@ -149,6 +165,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [fix] re-do quick edit, trash, bulk edit, bulk move to trash (see https://wordpress.stackexchange.com/questions/295169/remove-trash-delete-option-for-custom-post-type-taxonomy)
 	 * @todo    [dev] remove "Move to Trash" / remove "Visibility" / remove "Publish" - i.e. use PHP instead of CSS
 	 * @todo    [dev] maybe enqueue css file instead?
@@ -208,6 +225,7 @@ class WFWP_WC_Order_Status_Admin {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [dev] better solution for `__wfwp_wcos_post_id__` and `%slug%`
 	 * @todo    [dev] nonce
 	 * @todo    [dev] code refactoring

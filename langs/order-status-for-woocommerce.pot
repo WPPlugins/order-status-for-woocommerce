@@ -1,168 +1,64 @@
-#: order-status-for-woocommerce.php:113
-msgid "Settings"
-msgstr ""
-
-#: order-status-for-woocommerce.php:116
-msgid "Unlock All"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:117
-#, php-format
-msgid "Change order status to %s"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:128
-msgid "Change status: "
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:203
-#, php-format
-msgid "Change status to %s"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:255
-#, php-format
-msgid " <span class=\"count\">(%s)</span>"
-msgid_plural " <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-wfwp-wc-order-status-core.php:272
-msgctxt "post type general name"
-msgid "Statuses"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:273
-msgctxt "post type singular name"
-msgid "Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:274
-msgctxt "admin menu"
-msgid "Statuses"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:275
-msgctxt "add new on admin bar"
-msgid "Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:276
-msgctxt "status"
-msgid "Add New"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:277
-msgid "Add New Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:278
-msgid "New Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:279
-msgid "Edit Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:280
-msgid "View Status"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:281
-msgid "All Statuses"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:282
-msgid "Search Statuses"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:283
-msgid "Parent Statuses:"
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:284
-msgid "No statuses found."
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:285
-msgid "No statuses found in Trash."
-msgstr ""
-
-#: includes/class-wfwp-wc-order-status-core.php:287
-msgid "WooCommerce custom order status"
-msgstr ""
-
-#: includes/admin/class-wfwp-wc-order-status-admin.php:65
+#: includes/admin/class-wfwp-wc-order-status-admin.php:77
 msgid "Order status title cannot start with number."
 msgstr ""
 
-#: includes/admin/class-wfwp-wc-order-status-admin.php:80
-#: includes/admin/class-wfwp-wc-order-status-admin.php:86
+#: includes/admin/class-wfwp-wc-order-status-admin.php:94
+#: includes/admin/class-wfwp-wc-order-status-admin.php:100
 #, php-format
 msgid "%s status deleted."
 msgstr ""
 
-#: includes/admin/class-wfwp-wc-order-status-admin.php:87
+#: includes/admin/class-wfwp-wc-order-status-admin.php:101
 #, php-format
 msgid "%s order(s) updated (to %s)."
 msgstr ""
 
-#: includes/admin/class-wfwp-wc-order-status-admin.php:102
-#: includes/admin/class-wfwp-wc-order-status-admin.php:112
+#: includes/admin/class-wfwp-wc-order-status-admin.php:117
+#: includes/admin/class-wfwp-wc-order-status-admin.php:127
 msgid "Security check (nonce not verified)."
 msgstr ""
 
-#: includes/admin/class-wfwp-wc-order-status-admin.php:119
+#: includes/admin/class-wfwp-wc-order-status-admin.php:134
 #, php-format
 msgid "Custom order status (%s) deleted."
 msgstr ""
 
-#: includes/admin/class-wfwp-wc-order-status-admin.php:179
-#: includes/admin/class-wfwp-wc-order-status-admin.php:180
+#: includes/admin/class-wfwp-wc-order-status-admin.php:196
+#: includes/admin/class-wfwp-wc-order-status-admin.php:197
 msgid "Order Status"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:14
+#: includes/admin/wfwp-wc-order-status-options.php:15
 msgid "Status Slug"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:15
+#: includes/admin/wfwp-wc-order-status-options.php:16
 msgid "Status slug cannot be edited."
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:26
+#: includes/admin/wfwp-wc-order-status-options.php:27
 msgid "Styling Options"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:27
+#: includes/admin/wfwp-wc-order-status-options.php:28
 msgid ""
 "Styling options are visible in \"Status\" column and on order preview page."
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:30
+#: includes/admin/wfwp-wc-order-status-options.php:31
 msgid "Text color"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:36
+#: includes/admin/wfwp-wc-order-status-options.php:37
 msgid "Background color"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:44
+#: includes/admin/wfwp-wc-order-status-options.php:45
 msgid "General Options"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:47
+#: includes/admin/wfwp-wc-order-status-options.php:48
 msgid "Add to order bulk actions"
-msgstr ""
-
-#: includes/admin/wfwp-wc-order-status-options.php:52
-#: includes/admin/wfwp-wc-order-status-options.php:62
-#: includes/admin/wfwp-wc-order-status-options.php:77
-#: includes/admin/wfwp-wc-order-status-options.php:107
-#: includes/admin/wfwp-wc-order-status-options.php:122
-#: includes/admin/wfwp-wc-order-status-options.php:132
-#: includes/admin/wfwp-wc-order-status-options.php:156
-msgid "No"
 msgstr ""
 
 #: includes/admin/wfwp-wc-order-status-options.php:53
@@ -171,142 +67,255 @@ msgstr ""
 #: includes/admin/wfwp-wc-order-status-options.php:108
 #: includes/admin/wfwp-wc-order-status-options.php:123
 #: includes/admin/wfwp-wc-order-status-options.php:133
-#: includes/admin/wfwp-wc-order-status-options.php:157
+#: includes/admin/wfwp-wc-order-status-options.php:168
+msgid "No"
+msgstr ""
+
+#: includes/admin/wfwp-wc-order-status-options.php:54
+#: includes/admin/wfwp-wc-order-status-options.php:64
+#: includes/admin/wfwp-wc-order-status-options.php:79
+#: includes/admin/wfwp-wc-order-status-options.php:109
+#: includes/admin/wfwp-wc-order-status-options.php:124
+#: includes/admin/wfwp-wc-order-status-options.php:134
+#: includes/admin/wfwp-wc-order-status-options.php:169
 msgid "Yes"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:57
+#: includes/admin/wfwp-wc-order-status-options.php:58
 msgid "Add to reports"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:69
+#: includes/admin/wfwp-wc-order-status-options.php:70
 msgid "Action Buttons Options"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:72
+#: includes/admin/wfwp-wc-order-status-options.php:73
 msgid "Add to order list action buttons"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:82
+#: includes/admin/wfwp-wc-order-status-options.php:83
 msgid "Order list icon"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:83
+#: includes/admin/wfwp-wc-order-status-options.php:84
 msgid "icon codes"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:90
+#: includes/admin/wfwp-wc-order-status-options.php:91
 msgid "Order list icon color"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:96
+#: includes/admin/wfwp-wc-order-status-options.php:97
 msgid "Order list icon background color"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:102
+#: includes/admin/wfwp-wc-order-status-options.php:103
 msgid "Add to admin order preview action buttons"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:114
+#: includes/admin/wfwp-wc-order-status-options.php:115
 msgid "Order Options"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:117
+#: includes/admin/wfwp-wc-order-status-options.php:118
 msgid "Is order editable"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:127
+#: includes/admin/wfwp-wc-order-status-options.php:128
 msgid "Is order paid"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:139
+#: includes/admin/wfwp-wc-order-status-options.php:140
 msgid "Email Options"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:143
+#: includes/admin/wfwp-wc-order-status-options.php:144
 #, php-format
 msgid ""
 "Placeholders in <strong>subject</strong>, <strong>heading</strong> and "
 "<strong>content</strong>: %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:145
+#: includes/admin/wfwp-wc-order-status-options.php:157
 #, php-format
 msgid ""
 "Additional placeholder in <strong>heading</strong> and <strong>content</"
 "strong>: %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:147
+#: includes/admin/wfwp-wc-order-status-options.php:159
 #, php-format
 msgid "Placeholders in email <strong>address</strong>: %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:151
+#: includes/admin/wfwp-wc-order-status-options.php:163
 msgid "Send email on status change"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:162
+#: includes/admin/wfwp-wc-order-status-options.php:174
 msgid "Email address"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:163
+#: includes/admin/wfwp-wc-order-status-options.php:175
 #, php-format
 msgid "if empty, will send to %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:170
+#: includes/admin/wfwp-wc-order-status-options.php:182
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:174
+#: includes/admin/wfwp-wc-order-status-options.php:186
 #, php-format
 msgid "%s Order %s status changed to %s - %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:177
+#: includes/admin/wfwp-wc-order-status-options.php:189
 msgid "Heading"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:181
+#: includes/admin/wfwp-wc-order-status-options.php:193
 #, php-format
 msgid "Order status changed to %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:184
+#: includes/admin/wfwp-wc-order-status-options.php:196
 msgid "Content"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:188
+#: includes/admin/wfwp-wc-order-status-options.php:200
 #, php-format
 msgid "Order %s status changed from %s to %s"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:193
+#: includes/admin/wfwp-wc-order-status-options.php:205
 msgid "Admin Note"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:194
+#: includes/admin/wfwp-wc-order-status-options.php:206
 msgid "Admin note is visible on current page only."
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:206
+#: includes/admin/wfwp-wc-order-status-options.php:218
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:210
-#: includes/admin/wfwp-wc-order-status-options.php:214
+#: includes/admin/wfwp-wc-order-status-options.php:222
+#: includes/admin/wfwp-wc-order-status-options.php:226
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:211
+#: includes/admin/wfwp-wc-order-status-options.php:223
 msgid "Delete status"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:215
+#: includes/admin/wfwp-wc-order-status-options.php:227
 msgid "Delete status with fallback"
 msgstr ""
 
-#: includes/admin/wfwp-wc-order-status-options.php:217
+#: includes/admin/wfwp-wc-order-status-options.php:229
 msgid "View orders"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:146
+#, php-format
+msgid "Change order status to %s"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:157
+msgid "Change status: "
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:233
+#, php-format
+msgid "Change status to %s"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:285
+#, php-format
+msgid " <span class=\"count\">(%s)</span>"
+msgid_plural " <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wfwp-wc-order-status-core.php:304
+msgctxt "post type general name"
+msgid "Statuses"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:305
+msgctxt "post type singular name"
+msgid "Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:306
+msgctxt "admin menu"
+msgid "Statuses"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:307
+msgctxt "add new on admin bar"
+msgid "Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:308
+msgctxt "status"
+msgid "Add New"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:309
+msgid "Add New Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:310
+msgid "New Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:311
+msgid "Edit Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:312
+msgid "View Status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:313
+msgid "All Statuses"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:314
+msgid "Search Statuses"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:315
+msgid "Parent Statuses:"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:316
+msgid "No statuses found."
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:317
+msgid "No statuses found in Trash."
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status-core.php:319
+msgid "WooCommerce custom order status"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status.php:132
+msgid "Settings"
+msgstr ""
+
+#: includes/class-wfwp-wc-order-status.php:135
+msgid "Go Pro"
+msgstr ""
+
+#: includes/pro/classes/class-wfwp-wc-order-status-email.php:28
+#, php-format
+msgid "Email for the \"%s\" custom order status."
+msgstr ""
+
+#: includes/pro/classes/class-wfwp-wc-order-status-email.php:29
+msgid "Set options in \"WooCommerce > Order Status\"."
 msgstr ""

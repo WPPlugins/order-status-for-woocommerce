@@ -2,12 +2,13 @@
 /**
  * Order Status for WooCommerce - Core Class
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'WFWP_WC_Order_Status_Core' ) ) :
 
@@ -16,61 +17,89 @@ class WFWP_WC_Order_Status_Core {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.1.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [dev] customizable filters priorities
 	 * @todo    [dev] add "reset settings" button
 	 * @todo    [dev] maybe compatibility with WP < 4.7 (bulk actions)
 	 * @todo    [dev] maybe compatibility with WC < 3.0 (order properties: ID etc.)
 	 * @todo    [dev] maybe compatibility with WC < 3.0 ? (icons css)
+	 * @todo    [now] (feature) reduce/increase stock: `wc_maybe_reduce_stock_levels` and `wc_maybe_increase_stock_levels`
 	 * @todo    [feature] "status rules"
 	 * @todo    [feature] "default order status"
-	 * @todo    [feature] "Processing" and "Complete" action buttons (list & preview)
+	 * @todo    [now] (feature) "Processing" and "Complete" action buttons (list & preview) (see `woocommerce_admin_order_actions`)
 	 * @todo    [feature] "delete all custom statuses" and "delete all custom statuses with fallback" button
 	 */
 	function __construct() {
 
 		// WP stuff
-		add_action( 'init',                                      array( $this, 'create_order_status_post_type' ),   10 );
-		add_action( 'init',                                      array( $this, 'register_custom_post_statuses' ),   10 );
+		add_action( 'init', array( $this, 'create_order_status_post_type' ), 10 );
+		add_action( 'init', array( $this, 'register_custom_post_statuses' ), 10 );
 
 		// Main WC filter
-		add_filter( 'wc_order_statuses',                         array( $this, 'add_custom_statuses_to_filter' ),   PHP_INT_MAX );
+		add_filter( 'wc_order_statuses', array( $this, 'add_custom_statuses_to_filter' ), PHP_INT_MAX );
 
 		// Styling
-		add_action( 'admin_head',                                array( $this, 'add_custom_status_column_css' ),    10 );
+		add_action( 'admin_head', array( $this, 'add_custom_status_column_css' ), 10 );
 
 		// Admin
-		add_filter( 'bulk_actions-edit-shop_order',              array( $this, 'bulk_actions' ),                    PHP_INT_MAX );
-		add_filter( 'woocommerce_reports_order_statuses',        array( $this, 'reports' ),                         PHP_INT_MAX );
+		add_filter( 'bulk_actions-edit-shop_order', array( $this, 'bulk_actions' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_reports_order_statuses', array( $this, 'reports' ), PHP_INT_MAX );
 
 		// Action buttons
-		add_filter( 'woocommerce_admin_order_actions',           array( $this, 'order_list_actions' ),              PHP_INT_MAX, 2 );
-		add_action( 'admin_head',                                array( $this, 'add_custom_status_actions_css' ),   10 );
-		add_filter( 'woocommerce_admin_order_preview_actions',   array( $this, 'order_preview_actions' ),           PHP_INT_MAX, 2 );
+		add_filter( 'woocommerce_admin_order_actions', array( $this, 'order_list_actions' ), PHP_INT_MAX, 2 );
+		add_action( 'admin_head', array( $this, 'add_custom_status_actions_css' ), 10 );
+		add_filter( 'woocommerce_admin_order_preview_actions', array( $this, 'order_preview_actions' ), PHP_INT_MAX, 2 );
 
 		// Order
-		add_filter( 'wc_order_is_editable',                      array( $this, 'order_editable' ),                  PHP_INT_MAX, 2 );
-		add_filter( 'woocommerce_order_is_paid_statuses',        array( $this, 'order_paid' ),                      PHP_INT_MAX );
+		add_filter( 'wc_order_is_editable', array( $this, 'order_editable' ), PHP_INT_MAX, 2 );
+		add_filter( 'woocommerce_order_is_paid_statuses', array( $this, 'order_paid' ), PHP_INT_MAX );
+
+		// Shortcodes
+		add_shortcode( 'alg_wc_os_order_meta', array( $this, 'order_meta' ) );
 
 		// "Core loaded" action
-		do_action( 'wfwp_wc_order_status_action', 'core_loaded', array( 'core_object' => $this ) );
+		do_action( 'wfwp_wc_order_status_core_loaded', $this );
 	}
 
 	/**
-	 * email.
+	 * order_meta.
 	 *
-	 * @version 1.0.0
-	 * @since   1.0.0
-	 * @todo    [dev] maybe use `woocommerce_order_status_ . $status_transition['to']` action instead of `woocommerce_order_status_changed`
-	 * @todo    [dev] recheck - email from
-	 * @todo    [feature] HTML/plain
-	 * @todo    [feature] optional `wrap_in_wc_email_template()`
-	 * @todo    [feature] (maybe) add more replaced values (i.e. placeholders) (e.g. `email-customer-details.php`)
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 *
+	 * @todo    [now] (dev) move all shortcodes to a separate file/class
+	 * @todo    [now] (feature) add more shortcodes?
 	 */
-	function email( $order_id, $status_from, $status_to, $order ) {
-		do_action( 'wfwp_wc_order_status_action', 'email',
-			array( 'core_object' => $this, 'order_id' => $order_id, 'status_from' => $status_from, 'status_to' => $status_to, 'order' => $order ) );
+	function order_meta( $atts, $content = '' ) {
+		if ( ! empty( $this->shortcode_data['order_id'] ) && isset( $atts['key'] ) ) {
+			$meta = get_post_meta( $this->shortcode_data['order_id'], $atts['key'], true );
+			if ( isset( $atts['sub_key'] ) ) {
+				$sub_keys = explode( ',', $atts['sub_key'] );
+				foreach ( $sub_keys as $sub_key ) {
+					if ( is_array( $meta ) && isset( $meta[ $sub_key ] ) ) {
+						$meta = $meta[ $sub_key ];
+					} else {
+						return '';
+					}
+				}
+			}
+			return $this->output_shortcode( $meta, $atts );
+		}
+		return '';
+	}
+
+	/**
+	 * output_shortcode.
+	 *
+	 * @version 1.1.0
+	 * @since   1.1.0
+	 *
+	 * @todo    [now] (feature) more common atts, e.g. add, multiply, format, find/replace, strip_tags, any_func, etc.
+	 */
+	function output_shortcode( $value, $atts ) {
+		return ( '' !== $value ? ( ( isset( $atts['before'] ) ? $atts['before'] : '' ) . $value . ( isset( $atts['after'] ) ? $atts['after'] : '' ) ) : '' );
 	}
 
 	/**
@@ -195,6 +224,7 @@ class WFWP_WC_Order_Status_Core {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @see     https://make.wordpress.org/core/2016/10/04/custom-bulk-actions/
 	 */
 	function bulk_actions( $bulk_actions ) {
@@ -262,7 +292,9 @@ class WFWP_WC_Order_Status_Core {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @see     https://codex.wordpress.org/Function_Reference/register_post_type
+	 *
 	 * @todo    [dev] re-check `capabilities` and `capability_type`
 	 */
 	function create_order_status_post_type() {
@@ -304,6 +336,7 @@ class WFWP_WC_Order_Status_Core {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [feature] add and sort by `priority` option (instead if `title`)
 	 */
 	function get_statuses() {

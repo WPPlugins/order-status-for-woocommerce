@@ -1,17 +1,19 @@
 === Order Status for WooCommerce ===
-Contributors: algoritmika
+Contributors: algoritmika, anbinder
 Tags: woocommerce, status, order status, woo commerce
 Requires at least: 4.7
-Tested up to: 5.2
-Stable tag: 1.0.0
+Tested up to: 5.9
+Stable tag: 1.1.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Order statuses for WooCommerce.
+Manage order statuses in WooCommerce. Beautifully.
 
 == Description ==
 
 **Order Status for WooCommerce** plugin lets you add and manage **custom order statuses** in WooCommerce.
+
+### &#9989; Main Features ###
 
 You can add any number of statuses and for *each status* you can set:
 
@@ -20,11 +22,14 @@ You can add any number of statuses and for *each status* you can set:
 * **Action buttons options** - icon, icon color & background color, add status to order list action buttons and/or admin order preview action buttons.
 * **Order options** - is order editable and/or is order paid.
 
+### &#127942; Premium Version ###
+
 [Order Status for WooCommerce Pro](https://wpfactory.com/item/order-status-for-woocommerce/) version also has an option to send **emails** on custom order status change. For each custom status email you can set: email address, subject, heading and content.
 
 = More =
+
 * We are open to your suggestions and feedback.
-* Visit the [Order Status for WooCommerce plugin page](https://wpfactory.com/item/order-status-for-woocommerce/).
+* [Visit plugin site](https://wpfactory.com/item/order-status-for-woocommerce/).
 * Thank you for using or trying out one of our plugins!
 
 == Installation ==
@@ -34,6 +39,19 @@ You can add any number of statuses and for *each status* you can set:
 3. Start by visiting plugin settings at "WooCommerce > Order Status".
 
 == Changelog ==
+
+= 1.1.0 - 10/02/2022 =
+* Dev - Shortcodes - `[alg_wc_os_order_meta]` shortcode added.
+* Dev - Emails - Placeholders (heading/content) - `{order_billing_first_name}` and `{order_billing_last_name}` placeholders added.
+* Dev - Emails - Sending emails via WooCommerce `WC_Email` class now. Old method can be still enabled via the `wfwp_wc_order_status_wc_email` filter.
+* Dev - Emails - `wfwp_wc_order_status_email_content` filter added.
+* Dev - JS minified.
+* Dev - Admin settings descriptions updated.
+* Dev - Localization - `load_plugin_textdomain()` function moved to the to `init` action.
+* Dev - Plugin is initialized on `plugins_loaded` action now.
+* Dev - Code refactoring.
+* Tested up to: 5.9.
+* WC tested up to: 6.2.
 
 = 1.0.0 - 19/12/2018 =
 * Initial Release.

@@ -2,12 +2,13 @@
 /**
  * Order Status for WooCommerce - Options
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 return apply_filters( 'wfwp_wc_order_status_options', array(
 	'main_data' => array(
@@ -137,11 +138,22 @@ return apply_filters( 'wfwp_wc_order_status_options', array(
 	),
 	'email_options' => array(
 		'title'    => __( 'Email Options', 'order-status-for-woocommerce' ),
-		'desc'     => apply_filters( 'wfwp_wc_order_status_filter', '<div style="padding:10px; background-color: #f0f0f0; font-weight: bold; margin-bottom: 5px; display: block;">' .
+		'desc'     => apply_filters( 'wfwp_wc_order_status_settings', '<div style="padding:10px; background-color: #f0f0f0; font-weight: bold; margin-bottom: 5px; display: block;">' .
 				'&#x26A0; Emails are available in <a target="_blank" href="https://wpfactory.com/item/order-status-for-woocommerce/">Order Status for WooCommerce Pro version</a> only.' .
-			'</div>', 'settings' ) .
+			'</div>' ) .
 			sprintf( __( 'Placeholders in <strong>subject</strong>, <strong>heading</strong> and <strong>content</strong>: %s', 'order-status-for-woocommerce' ),
-				'<code>' . implode( '</code>, <code>', array( '{order_id}', '{order_number}', '{order_date}', '{site_title}', '{status_to}', '{status_to_title}', '{status_from}', '{status_from_title}' ) ) . '</code>' ) . '<br>' .
+				'<code>' . implode( '</code>, <code>', array(
+					'{order_id}',
+					'{order_number}',
+					'{order_date}',
+					'{order_billing_first_name}',
+					'{order_billing_last_name}',
+					'{site_title}',
+					'{status_to}',
+					'{status_to_title}',
+					'{status_from}',
+					'{status_from_title}',
+				) ) . '</code>' ) . '<br>' .
 			sprintf( __( 'Additional placeholder in <strong>heading</strong> and <strong>content</strong>: %s', 'order-status-for-woocommerce' ),
 				'<code>' . implode( '</code>, <code>', array( '{order_details}' ) ) . '</code>' ) . '<br>' .
 			sprintf( __( 'Placeholders in email <strong>address</strong>: %s', 'order-status-for-woocommerce' ),
@@ -156,7 +168,7 @@ return apply_filters( 'wfwp_wc_order_status_options', array(
 					'no'  => __( 'No', 'order-status-for-woocommerce' ),
 					'yes' => __( 'Yes', 'order-status-for-woocommerce' ),
 				),
-				'custom_attributes' => apply_filters( 'wfwp_wc_order_status_filter', 'disabled="disabled"', 'settings' ),
+				'custom_attributes' => apply_filters( 'wfwp_wc_order_status_settings', 'disabled="disabled"' ),
 			),
 			array(
 				'title'    => __( 'Email address', 'order-status-for-woocommerce' ) .

@@ -4,10 +4,11 @@
  *
  * @version 1.0.0
  * @since   1.0.0
+ *
  * @author  Algoritmika Ltd.
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'WFWP_WC_Shop_Order_Status' ) ) :
 
@@ -45,6 +46,7 @@ class WFWP_WC_Shop_Order_Status {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
 	 * @todo    [dev] (maybe) go through all `options` automatically
 	 * @todo    [dev] (maybe) store all post meta as serialized data
 	 * @todo    [dev] (maybe) store all class properties as single array (i.e. `$this->data`)
