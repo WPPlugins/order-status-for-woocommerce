@@ -2,7 +2,7 @@
 /**
  * Order Status for WooCommerce - Core Class
  *
- * @version 1.1.0
+ * @version 1.1.1
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,7 +17,7 @@ class WFWP_WC_Order_Status_Core {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.1.0
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 *
 	 * @todo    [dev] customizable filters priorities
@@ -34,8 +34,8 @@ class WFWP_WC_Order_Status_Core {
 	function __construct() {
 
 		// WP stuff
-		add_action( 'init', array( $this, 'create_order_status_post_type' ), 10 );
-		add_action( 'init', array( $this, 'register_custom_post_statuses' ), 10 );
+		add_action( 'init', array( $this, 'create_order_status_post_type' ), 9 );
+		add_action( 'init', array( $this, 'register_custom_post_statuses' ), 9 );
 
 		// Main WC filter
 		add_filter( 'wc_order_statuses', array( $this, 'add_custom_statuses_to_filter' ), PHP_INT_MAX );
@@ -273,6 +273,8 @@ class WFWP_WC_Order_Status_Core {
 	 *
 	 * @version 1.0.0
 	 * @since   1.0.0
+	 *
+	 * @see     https://developer.wordpress.org/reference/functions/register_post_status/
 	 */
 	function register_custom_post_statuses() {
 		foreach ( $this->get_statuses() as $status ) {
@@ -293,7 +295,7 @@ class WFWP_WC_Order_Status_Core {
 	 * @version 1.0.0
 	 * @since   1.0.0
 	 *
-	 * @see     https://codex.wordpress.org/Function_Reference/register_post_type
+	 * @see     https://developer.wordpress.org/reference/functions/register_post_type/
 	 *
 	 * @todo    [dev] re-check `capabilities` and `capability_type`
 	 */

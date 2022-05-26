@@ -2,7 +2,7 @@
 /**
  * Order Status for WooCommerce - Main Class
  *
- * @version 1.1.0
+ * @version 1.1.1
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -49,7 +49,7 @@ final class WFWP_WC_Order_Status {
 	/**
 	 * WFWP_WC_Order_Status Constructor.
 	 *
-	 * @version 1.1.0
+	 * @version 1.1.1
 	 * @since   1.0.0
 	 *
 	 * @access  public
@@ -62,7 +62,7 @@ final class WFWP_WC_Order_Status {
 		}
 
 		// Set up localisation
-		add_action( 'init', array( $this, 'localize' ) );
+		add_action( 'init', array( $this, 'localize' ), 9 );
 
 		// Pro
 		if ( 'order-status-for-woocommerce-pro.php' === basename( WFWP_WC_ORDER_STATUS_FILE ) ) {

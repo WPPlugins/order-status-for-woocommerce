@@ -231,75 +231,75 @@ msgstr ""
 msgid "Change status to %s"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:285
+#: includes/class-wfwp-wc-order-status-core.php:287
 #, php-format
 msgid " <span class=\"count\">(%s)</span>"
 msgid_plural " <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-wfwp-wc-order-status-core.php:304
+#: includes/class-wfwp-wc-order-status-core.php:306
 msgctxt "post type general name"
 msgid "Statuses"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:305
+#: includes/class-wfwp-wc-order-status-core.php:307
 msgctxt "post type singular name"
 msgid "Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:306
+#: includes/class-wfwp-wc-order-status-core.php:308
 msgctxt "admin menu"
 msgid "Statuses"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:307
+#: includes/class-wfwp-wc-order-status-core.php:309
 msgctxt "add new on admin bar"
 msgid "Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:308
+#: includes/class-wfwp-wc-order-status-core.php:310
 msgctxt "status"
 msgid "Add New"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:309
+#: includes/class-wfwp-wc-order-status-core.php:311
 msgid "Add New Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:310
+#: includes/class-wfwp-wc-order-status-core.php:312
 msgid "New Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:311
+#: includes/class-wfwp-wc-order-status-core.php:313
 msgid "Edit Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:312
+#: includes/class-wfwp-wc-order-status-core.php:314
 msgid "View Status"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:313
+#: includes/class-wfwp-wc-order-status-core.php:315
 msgid "All Statuses"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:314
+#: includes/class-wfwp-wc-order-status-core.php:316
 msgid "Search Statuses"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:315
+#: includes/class-wfwp-wc-order-status-core.php:317
 msgid "Parent Statuses:"
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:316
+#: includes/class-wfwp-wc-order-status-core.php:318
 msgid "No statuses found."
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:317
+#: includes/class-wfwp-wc-order-status-core.php:319
 msgid "No statuses found in Trash."
 msgstr ""
 
-#: includes/class-wfwp-wc-order-status-core.php:319
+#: includes/class-wfwp-wc-order-status-core.php:321
 msgid "WooCommerce custom order status"
 msgstr ""
 

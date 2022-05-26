@@ -2,8 +2,8 @@
 Contributors: algoritmika, anbinder
 Tags: woocommerce, status, order status, woo commerce
 Requires at least: 4.7
-Tested up to: 5.9
-Stable tag: 1.1.0
+Tested up to: 6.0
+Stable tag: 1.1.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -26,11 +26,10 @@ You can add any number of statuses and for *each status* you can set:
 
 [Order Status for WooCommerce Pro](https://wpfactory.com/item/order-status-for-woocommerce/) version also has an option to send **emails** on custom order status change. For each custom status email you can set: email address, subject, heading and content.
 
-= More =
+### &#128472; Feedback ###
 
-* We are open to your suggestions and feedback.
+* We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
 * [Visit plugin site](https://wpfactory.com/item/order-status-for-woocommerce/).
-* Thank you for using or trying out one of our plugins!
 
 == Installation ==
 
@@ -39,6 +38,11 @@ You can add any number of statuses and for *each status* you can set:
 3. Start by visiting plugin settings at "WooCommerce > Order Status".
 
 == Changelog ==
+
+= 1.1.1 - 26/05/2022 =
+* Dev - Priorities lowered from `10` to `9` for `load_plugin_textdomain`, `register_post_type` and `register_post_status` (all in `init` action).
+* Tested up to: 6.0.
+* WC tested up to: 6.5.
 
 = 1.1.0 - 10/02/2022 =
 * Dev - Shortcodes - `[alg_wc_os_order_meta]` shortcode added.
