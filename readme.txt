@@ -1,9 +1,9 @@
 === Order Status for WooCommerce ===
-Contributors: algoritmika, anbinder
+Contributors: wpcodefactory, algoritmika, anbinder
 Tags: woocommerce, status, order status, woo commerce
 Requires at least: 4.7
 Tested up to: 6.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -38,6 +38,12 @@ You can add any number of statuses and for *each status* you can set:
 3. Start by visiting plugin settings at "WooCommerce > Order Status".
 
 == Changelog ==
+
+= 1.2.0 - 21/10/2022 =
+* Dev - Admin menu priority lowered from `PHP_INT_MAX` to `100`.
+* Deploy script added.
+* Readme.txt updated.
+* WC tested up to: 7.0.
 
 = 1.1.1 - 26/05/2022 =
 * Dev - Priorities lowered from `10` to `9` for `load_plugin_textdomain`, `register_post_type` and `register_post_status` (all in `init` action).

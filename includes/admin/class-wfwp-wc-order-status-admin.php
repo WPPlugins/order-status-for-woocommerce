@@ -2,7 +2,7 @@
 /**
  * Order Status for WooCommerce - Admin Class
  *
- * @version 1.1.0
+ * @version 1.2.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,7 +17,7 @@ class WFWP_WC_Order_Status_Admin {
 	/**
 	 * Constructor.
 	 *
-	 * @version 1.0.0
+	 * @version 1.2.0
 	 * @since   1.0.0
 	 *
 	 * @todo    [now] [!] (dev) do not allow to insert statuses that already exist (in `wc_get_order_statuses()`)
@@ -29,7 +29,7 @@ class WFWP_WC_Order_Status_Admin {
 	 * @todo    [feature] customizable default value for each "option"
 	 */
 	function __construct() {
-		add_action( 'admin_menu', array( $this, 'add_menu_link' ), PHP_INT_MAX );
+		add_action( 'admin_menu', array( $this, 'add_menu_link' ), 100 );
 		add_action( 'admin_head', array( $this, 'hide_default_options' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post_wfwp_wc_order_status', array( $this, 'save_meta_box' ), PHP_INT_MAX, 2 );
