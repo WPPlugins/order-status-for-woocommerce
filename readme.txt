@@ -3,7 +3,7 @@ Contributors: wpcodefactory, algoritmika, anbinder, karzin, omardabbas, kousikmu
 Tags: woocommerce, status, order status, woo commerce
 Requires at least: 4.7
 Tested up to: 6.6
-Stable tag: 1.4.7
+Stable tag: 1.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,6 +44,12 @@ You can also change **order status sorting**, including the default WooCommerce 
 3. Start by visiting plugin settings at "WooCommerce > Order Status".
 
 == Changelog ==
+
+= 1.5.0 - 09/10/2024 =
+* Dev - Bulk actions - HPOS compatibility (`wc-orders` page).
+* Dev - "Key Manager" added.
+* WC tested up to: 9.3.
+* WooCommerce added to the "Requires Plugins" (plugin header).
 
 = 1.4.7 - 30/07/2024 =
 * WC tested up to: 9.1.
